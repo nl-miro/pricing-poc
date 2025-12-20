@@ -1,0 +1,12 @@
+[package]
+name = "v0"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+cucumber = { version = "0.21", features = ["macros", "timestamps", "tracing"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+
+[[test]]
+name = "readme"
+harness = false  # allows Cucumber to print output instead of libtest

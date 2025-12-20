@@ -10,74 +10,69 @@ This system models payment method pricing across retailers with varying strategi
 
 ### Retailers
 
-| Retailer   | Pricing Strategy   | Description                                                                                           |
-| ---------- | ------------------ | ----------------------------------------------------------------------------------------------------- |
-| BoxClub    | Uniform            | Single base price. Discounts via promotional codes (may be payment-method specific). Loyalty program. |
-| CheapyMart | Dual-tier          | Lower price for cash/one-time card; higher for installments and alternatives.                         |
-| ShadyShop  | Multi-tier         | Distinct price points per payment method—cash, cards, installments, digital wallets.                  |
+**BoxClub** — Uniform pricing. Same price regardless of payment method. Sales via promotional codes (may be payment-method specific) or loyalty program membership discount.
+
+**CheapyMart** — Dual-tier pricing. Lower price for cash/one-time card; surcharge for installments and alternatives.
+
+**ShadyShop** — Multi-tier pricing. Distinct price points per method—cash, cards, installments, digital wallets.
 
 ### Financial Institutions
 
-**Banks**
+**Banks:** BankyBank, OopsBank — Card issuers with installment capabilities.
 
-| Bank      | Capabilities                      |
-| --------- | --------------------------------- |
-| BankyBank | Card issuer, installment provider |
-| OopsBank  | Card issuer, installment provider |
+**Non-Bank Lenders:** SharkLoansAndSavings — Consumer credit, point-of-sale financing.
 
-**Non-Bank Lenders**
+### Payment Networks
 
-| Institution          | Capabilities                             |
-| -------------------- | ---------------------------------------- |
-| SharkLoansAndSavings | Consumer credit, point-of-sale financing |
+**Bank-Issued Cards** (installment-capable via issuing bank):
+- Passport Card — BankyBank, OopsBank (2-36 months)
+- MainCard — BankyBank, OopsBank (2-36 months)
 
-### Payment Networks & Cards
+**Independent Cards** (network-issued):
+- Espresso Card — One-time only
 
-**Bank-Issued Cards** — Owned by participating banks, installment-capable.
-
-| Network       | Issuers             | Installments   |
-| ------------- | ------------------- | -------------- |
-| Passport Card | BankyBank, OopsBank | 2-36 months    |
-| MainCard      | BankyBank, OopsBank | 2-36 months    |
-
-**Independent Cards** — Issued directly by the network.
-
-| Network       | Issuer            | Installments             |
-| ------------- | ----------------- | ------------------------ |
-| Espresso Card | Espresso (direct) | Via SharkLoansAndSavings |
-
-### Digital Payment Platforms
-
-| Platform   | Type     | Notes                      |
-| ---------- | -------- | -------------------------- |
-| MarioMoney | E-wallet | One-time transactions only |
+**Digital Platforms:**
+- MarioMoney — E-wallet, one-time transactions only
 
 ---
 
 ## Payment Methods
 
-| Category        | Method         | Bank-Specific                 |
-| --------------- | -------------- | ----------------------------- |
-| Cash            | Cash           | —                             |
-| Cash            | CashOnDelivery | —                             |
-| Transfer        | BankTransfer   | —                             |
-| Card (one-time) | Passport Card  | BankyBank, OopsBank           |
-| Card (one-time) | MainCard       | BankyBank, OopsBank           |
-| Card (one-time) | Espresso Card  | —                             |
-| Installments    | Passport Card  | BankyBank, OopsBank (2-36 mo) |
-| Installments    | MainCard       | BankyBank, OopsBank (2-36 mo) |
-| Installments    | Espresso Card  | Via SharkLoansAndSavings      |
-| Digital         | MarioMoney     | —                             |
+| Category     | Method         | Bank-Specific                 |
+| ------------ | -------------- | ----------------------------- |
+| Cash         | Cash           | —                             |
+| Cash         | CashOnDelivery | —                             |
+| Transfer     | BankTransfer   | —                             |
+| Card         | Passport Card  | —                             |
+| Card         | MainCard       | —                             |
+| Card         | Espresso Card  | —                             |
+| Installments | Passport Card  | BankyBank, OopsBank (2-36 mo) |
+| Installments | MainCard       | BankyBank, OopsBank (2-36 mo) |
+| Digital      | MarioMoney     | —                             |
 
 ---
 
 ## Problem Statement
 
-Retailers apply different pricing strategies based on payment method. A single product may have multiple effective prices depending on how the customer pays. The system must:
+Retailers apply different pricing strategies based on payment method. A single product may have multiple effective prices depending on how the customer pays.
 
-1. Model payment method hierarchies (network → bank → installment terms)
-2. Support retailer-specific pricing rules
-3. Calculate final price given product + payment method
+**Core questions the system answers:**
+
+1. **What's the cheapest price?** Given a product, find the lowest possible price across all retailers and payment methods.
+
+2. **What's my price?** Given a product and specific payment method (e.g., "MainCard from BankyBank, 24 installments" or "crypto"), calculate the price at each retailer.
+
+**This requires two pricing layers:**
+
+1. **Retailer pricing strategy** — Defines price based on payment method used (uniform, dual-tier, multi-tier).
+
+2. **Product pricing strategy** — Defines product-specific discounts (e.g., 10% off this item).
+
+These layers must combine: a product may have a base discount, and the retailer's payment-method rules apply on top (or vice versa).
+
+**Additional requirements:**
+- Modeling payment method hierarchies (network → bank → installment terms)
+- Comparing prices across all available payment methods
 
 ---
 
