@@ -34,3 +34,10 @@ pub enum Retailer {
     CheapyMart,
     ShadyShop,
 }
+
+#[derive(Debug, Clone)]
+pub struct RetailerPricing {
+    pub retailer: Retailer,
+    pub web: Option<String>,
+    pub in_store: Option<String>,
+}
